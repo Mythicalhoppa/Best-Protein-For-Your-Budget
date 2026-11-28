@@ -2,7 +2,7 @@
 
 .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:36px 0}.team-card{background:#fffdf5;border:1px solid #d5cfbc;border-radius:4px;padding:32px 16px;text-align:center}.team-initials{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--dark);color:var(--gold);font-size:30px;font-weight:900;margin:0 auto 22px}.team-card h3{font-size:22px;margin:0}@media(max-width:720px){.team-grid{grid-template-columns:1fr}}
 
-/* Hamburger navigation */
+/* whole nav bar */
 .nav{position:sticky;top:0;flex-wrap:nowrap;min-height:70px}
 .menu-toggle{position:relative;margin-left:auto}
 .menu-toggle summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:9px;border:1px solid #ffffff55;border-radius:5px}
