@@ -1,0 +1,92 @@
+chain,item,category,price,protein_g,calories,protein_per_dollar,nutrition_source,url,store_address,date_collected
+Chick-fil-A,Chicken Sandwich,chicken sandwich,5.29,29,420,5.48,Chick-fil-A,https://www.chick-fil-a.com/nutrition-allergens,"1601 N Broad St (Morgan Hall), Philadelphia, PA 19122, USA",11/28/2026
+Chick-fil-A,Spicy Chicken Sandwich,chicken sandwich,5.69,28,450,4.92,Chick-fil-A,https://www.chick-fil-a.com/nutrition-allergens,"1601 N Broad St (Morgan Hall), Philadelphia, PA 19122, USA",11/28/2026
+Chick-fil-A,Cool Wrap,wrap,8.49,43,660,5.06,Chick-fil-A,https://www.chick-fil-a.com/nutrition-allergens,"1601 N Broad St (Morgan Hall), Philadelphia, PA 19122, USA",11/28/2026
+Chick-fil-A,Nuggets (8 ct),nuggets,5.39,27,250,5.01,Chick-fil-A,https://www.chick-fil-a.com/nutrition-allergens,"1601 N Broad St (Morgan Hall), Philadelphia, PA 19122, USA",11/28/2026
+Chick-fil-A,Nuggets (12 ct),nuggets,7.35,40,380,5.44,Chick-fil-A,https://www.chick-fil-a.com/nutrition-allergens,"1601 N Broad St (Morgan Hall), Philadelphia, PA 19122, USA",11/28/2026
+Chick-fil-A,Grilled Nuggets (8 ct),nuggets,6.19,25,130,4.04,Chick-fil-A,https://www.chick-fil-a.com/nutrition-allergens,"1601 N Broad St (Morgan Hall), Philadelphia, PA 19122, USA",11/28/2026
+Chick-fil-A,Grilled Nuggets (12 ct),nuggets,8.79,38,200,4.32,Chick-fil-A,https://www.chick-fil-a.com/nutrition-allergens,"1601 N Broad St (Morgan Hall), Philadelphia, PA 19122, USA",11/28/2026
+Chick-fil-A,Chick-n-Strips (3 ct),tenders,5.65,29,310,5.13,Chick-fil-A,https://www.chick-fil-a.com/nutrition-allergens,"1601 N Broad St (Morgan Hall), Philadelphia, PA 19122, USA",11/28/2026
+Chick-fil-A,Chick-n-Strips (4 ct),tenders,7.15,39,410,5.45,Chick-fil-A,https://www.chick-fil-a.com/nutrition-allergens,"1601 N Broad St (Morgan Hall), Philadelphia, PA 19122, USA",11/28/2026
+McDonald's,McDouble,burger,2.59,22,390,8.49,McDonald's Nutrition Calculator,https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html,"2109 N Broad St, Philadelphia, PA, USA",11/24/2026
+McDonald's,Cheeseburger,burger,2.19,15,300,6.85,McDonald's Nutrition Calculator,https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html,"2109 N Broad St, Philadelphia, PA, USA",11/24/2026
+McDonald's,Double Cheeseburger,burger,2.79,25,450,8.96,McDonald's Nutrition Calculator,https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html,"2109 N Broad St, Philadelphia, PA, USA",11/24/2026
+McDonald's,Big Mac,burger,5.29,25,580,4.73,McDonald's Nutrition Calculator,https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html,"2109 N Broad St, Philadelphia, PA, USA",11/24/2026
+McDonald's,Chicken McNuggets (4 pc),nuggets,2.79,9,170,3.23,McDonald's Nutrition Calculator,https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html,"2109 N Broad St, Philadelphia, PA, USA",11/24/2026
+McDonald's,Chicken McNuggets (6 pc),nuggets,3.89,14,250,3.6,McDonald's Nutrition Calculator,https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html,"2109 N Broad St, Philadelphia, PA, USA",11/24/2026
+McDonald's,Chicken McNuggets (20 pc),nuggets,7.69,46,830,5.98,McDonald's Nutrition Calculator,https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html,"2109 N Broad St, Philadelphia, PA, USA",11/24/2026
+McDonald's,McCrispy,chicken sandwich,4.59,26,470,5.66,McDonald's Nutrition Calculator,https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html,"2109 N Broad St, Philadelphia, PA, USA",11/24/2026
+McDonald's,Ranch Snack Wrap,wrap,2.99,17,400,5.69,McDonald's Nutrition Calculator,https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html,"2109 N Broad St, Philadelphia, PA, USA",11/24/2026
+Wendy's,Bacon Double Stack,burger,4.59,26,420,5.66,Wendy's,https://www.wendys.com/blog/wendys-high-protein-offerings,"1708 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wendy's,Dave's Single,burger,6.89,31,560,4.5,Wendy's,https://www.wendys.com/blog/wendys-high-protein-offerings,"1708 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wendy's,Chicken Tenders (4 pc),tenders,7.29,44,560,6.04,Wendy's,https://www.wendys.com/blog/wendys-high-protein-offerings,"1708 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wendy's,Chicken Nuggets (6 pc),nuggets,3.59,14,260,3.9,Wendy's,https://www.wendys.com/blog/wendys-high-protein-offerings,"1708 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wendy's,Classic Chicken Sandwich,chicken sandwich,6.39,28,550,4.38,Wendy's,https://www.wendys.com/blog/wendys-high-protein-offerings,"1708 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wendy's,Grilled Chicken Wrap,wrap,7.09,28,410,3.95,Wendy's,https://www.wendys.com/blog/wendys-high-protein-offerings,"1708 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wendy's,Chili (large),side,4.09,25,370,6.11,Wendy's,https://www.wendys.com/blog/wendys-high-protein-offerings,"1708 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wendy's,Bacon Cheese Baked Potato,side,4.39,17,420,3.87,Wendy's,https://www.wendys.com/blog/wendys-high-protein-offerings,"1708 N Broad St, Philadelphia, PA, USA",11/28/2026
+Chipotle,"Chicken Bowl (white rice, black beans)",bowl,9.7,44,520,4.54,Chipotle Nutrition Calculator,https://www.chipotle.com/nutrition-calculator,"1100 W Montgomery Ave, Philadelphia, PA, USA",11/28/2026
+Chipotle,"Chicken Burrito (white rice, black beans)",burrito,9.7,52,840,5.36,Chipotle Nutrition Calculator,https://www.chipotle.com/nutrition-calculator,"1100 W Montgomery Ave, Philadelphia, PA, USA",11/28/2026
+Chipotle,"Sofritas Bowl (white rice, black beans)",bowl,9.7,20,490,2.06,Chipotle Nutrition Calculator,https://www.chipotle.com/nutrition-calculator,"1100 W Montgomery Ave, Philadelphia, PA, USA",11/28/2026
+Chipotle,"Carnitas Bowl (white rice, black beans)",bowl,10.45,35,550,3.35,Chipotle Nutrition Calculator,https://www.chipotle.com/nutrition-calculator,"1100 W Montgomery Ave, Philadelphia, PA, USA",11/28/2026
+Chipotle,"Carnitas Burrito (white rice, black beans)",burrito,10.45,43,870,4.11,Chipotle Nutrition Calculator,https://www.chipotle.com/nutrition-calculator,"1100 W Montgomery Ave, Philadelphia, PA, USA",11/28/2026
+Chipotle,"Steak Bowl (white rice, black beans)",bowl,11.85,33,490,2.78,Chipotle Nutrition Calculator,https://www.chipotle.com/nutrition-calculator,"1100 W Montgomery Ave, Philadelphia, PA, USA",11/28/2026
+Chipotle,"Steak Burrito (white rice, black beans)",burrito,11.85,41,810,3.46,Chipotle Nutrition Calculator,https://www.chipotle.com/nutrition-calculator,"1100 W Montgomery Ave, Philadelphia, PA, USA",11/28/2026
+Chipotle,"Barbacoa Bowl (white rice, black beans)",bowl,11.85,36,510,3.04,Chipotle Nutrition Calculator,https://www.chipotle.com/nutrition-calculator,"1100 W Montgomery Ave, Philadelphia, PA, USA",11/28/2026
+Taco Bell,3-Cheese Chicken Flatbread Melt,flatbread,2.99,20,320,6.69,Taco Bell,https://www.tacobell.com/nutrition/info,"1037 Chestnut St, Philadelphia, PA, USA",11/28/2026
+Taco Bell,Bean Burrito,burrito,2.99,13,360,4.35,Taco Bell,https://www.tacobell.com/nutrition/info,"1037 Chestnut St, Philadelphia, PA, USA",11/28/2026
+Taco Bell,Beefy 5-Layer Burrito,burrito,4.99,17,490,3.41,Taco Bell,https://www.tacobell.com/nutrition/info,"1037 Chestnut St, Philadelphia, PA, USA",11/28/2026
+Taco Bell,Black Bean Grilled Cheese Burrito,burrito,5.69,23,680,4.04,Taco Bell,https://www.tacobell.com/nutrition/info,"1037 Chestnut St, Philadelphia, PA, USA",11/28/2026
+Taco Bell,Cheese Quesadilla,quesadilla,4.99,18,440,3.61,Taco Bell,https://www.tacobell.com/nutrition/info,"1037 Chestnut St, Philadelphia, PA, USA",11/28/2026
+Taco Bell,Chicken Quesadilla,quesadilla,5.99,26,490,4.34,Taco Bell,https://www.tacobell.com/nutrition/info,"1037 Chestnut St, Philadelphia, PA, USA",11/28/2026
+Taco Bell,Cheesy Roll Up,roll,1.59,8,170,5.03,Taco Bell,https://www.tacobell.com/nutrition/info,"1037 Chestnut St, Philadelphia, PA, USA",11/28/2026
+Taco Bell,Crunchwrap Supreme,wrap,5.99,15,530,2.5,Taco Bell,https://www.tacobell.com/nutrition/info,"1037 Chestnut St, Philadelphia, PA, USA",11/28/2026
+Taco Bell,Crunchy Taco,taco,1.99,7,170,3.52,Taco Bell,https://www.tacobell.com/nutrition/info,"1037 Chestnut St, Philadelphia, PA, USA",11/28/2026
+Taco Bell,Grilled Cheese Burrito (beef),burrito,5.99,25,690,4.17,Taco Bell,https://www.tacobell.com/nutrition/info,"1037 Chestnut St, Philadelphia, PA, USA",11/28/2026
+Popeyes,Classic Chicken Breast (1 pc),bone-in chicken,5.09,52,620,10.22,Popeyes Nutrition Guide (Nov 2026),https://www.popeyes.com/nutritional-information,"1100 W Girard Ave, Philadelphia, PA, USA",11/28/2026
+Popeyes,Blackened Tenders (3 pc),tenders,10.79,28,170,2.59,Popeyes Nutrition Guide (Nov 2026),https://www.popeyes.com/nutritional-information,"1100 W Girard Ave, Philadelphia, PA, USA",11/28/2026
+Popeyes,Spicy Tenders (3 pc),tenders,10.79,35,390,3.24,Popeyes Nutrition Guide (Nov 2026),https://www.popeyes.com/nutritional-information,"1100 W Girard Ave, Philadelphia, PA, USA",11/28/2026
+Popeyes,Classic Tenders (5 pc),tenders,13.19,58,650,4.4,Popeyes Nutrition Guide (Nov 2026),https://www.popeyes.com/nutritional-information,"1100 W Girard Ave, Philadelphia, PA, USA",11/28/2026
+Popeyes,Blackened Tenders (5 pc),tenders,13.19,47,280,3.56,Popeyes Nutrition Guide (Nov 2026),https://www.popeyes.com/nutritional-information,"1100 W Girard Ave, Philadelphia, PA, USA",11/28/2026
+Popeyes,Classic Chicken Sandwich,chicken sandwich,5.79,28,700,4.84,Popeyes Nutrition Guide (Nov 2026),https://www.popeyes.com/nutritional-information,"1100 W Girard Ave, Philadelphia, PA, USA",11/28/2026
+Popeyes,Spicy Chicken Sandwich,chicken sandwich,5.79,28,700,4.84,Popeyes Nutrition Guide (Nov 2026),https://www.popeyes.com/nutritional-information,"1100 W Girard Ave, Philadelphia, PA, USA",11/28/2026
+Popeyes,Classic Chicken Wrap,wrap,3.99,19,480,4.76,Popeyes Nutrition Guide (Nov 2026),https://www.popeyes.com/nutritional-information,"1100 W Girard Ave, Philadelphia, PA, USA",11/28/2026
+Popeyes,Mac & Cheese (regular),side,3.99,11,280,2.76,Popeyes Nutrition Guide (Nov 2026),https://www.popeyes.com/nutritional-information,"1100 W Girard Ave, Philadelphia, PA, USA",11/28/2026
+Popeyes,Red Beans & Rice (regular),side,3.49,7,260,2.01,Popeyes Nutrition Guide (Nov 2026),https://www.popeyes.com/nutritional-information,"1100 W Girard Ave, Philadelphia, PA, USA",11/28/2026
+Wingstop,Classic Wings (3 pc) - plain,bone-in chicken,3.99,30,270,7.52,Wingstop,https://www.wingstop.com/nutrition,"1501 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wingstop,Classic Wings (5 pc) - plain,bone-in chicken,6.59,50,450,7.59,Wingstop,https://www.wingstop.com/nutrition,"1501 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wingstop,Classic Wings (10 pc) - plain,bone-in chicken,13.99,100,900,7.15,Wingstop,https://www.wingstop.com/nutrition,"1501 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wingstop,Boneless Wings (3 pc) - plain,boneless chicken,3.49,12,240,3.44,Wingstop,https://www.wingstop.com/nutrition,"1501 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wingstop,Boneless Wings (5 pc) - plain,boneless chicken,5.59,20,400,3.58,Wingstop,https://www.wingstop.com/nutrition,"1501 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wingstop,Boneless Wings (10 pc) - plain,boneless chicken,12.59,40,800,3.18,Wingstop,https://www.wingstop.com/nutrition,"1501 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wingstop,Chicken Tenders (2 pc) - plain,tenders,2.59,20,280,7.72,Wingstop,https://www.wingstop.com/nutrition,"1501 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wingstop,Chicken Tenders (7 pc) - plain,tenders,12.59,70,980,5.56,Wingstop,https://www.wingstop.com/nutrition,"1501 N Broad St, Philadelphia, PA, USA",11/28/2026
+Wingstop,Chicken Sandwich - plain,chicken sandwich,5.99,32,610,5.34,Wingstop,https://www.wingstop.com/nutrition,"1501 N Broad St, Philadelphia, PA, USA",11/28/2026
+Subway,Cold Cut Combo (6 inch),sub,3.99,24,520,6.02,Subway,https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf,"1936 Liacouras Walk, Philadelphia, PA, USA",09/29/2026
+Subway,Black Forest Ham (6 inch),sub,4.99,25,480,5.01,Subway,https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf,"1936 Liacouras Walk, Philadelphia, PA, USA",09/29/2026
+Subway,Veggie Delite (6 inch),sub,5.19,16,310,3.08,Subway,https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf,"1936 Liacouras Walk, Philadelphia, PA, USA",09/29/2026
+Subway,Meatball Marinara (6 inch),sub,5.69,26,550,4.57,Subway,https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf,"1936 Liacouras Walk, Philadelphia, PA, USA",09/29/2026
+Subway,Oven Roasted Turkey (6 inch),sub,6.19,25,470,4.04,Subway,https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf,"1936 Liacouras Walk, Philadelphia, PA, USA",09/29/2026
+Subway,Tuna (6 inch),sub,6.19,27,560,4.36,Subway,https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf,"1936 Liacouras Walk, Philadelphia, PA, USA",09/29/2026
+Subway,Italian BMT (6 inch),sub,6.39,26,590,4.07,Subway,https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf,"1936 Liacouras Walk, Philadelphia, PA, USA",09/29/2026
+Subway,Grilled Chicken (6 inch),sub,6.49,31,510,4.78,Subway,https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf,"1936 Liacouras Walk, Philadelphia, PA, USA",09/29/2026
+Subway,Sweet Onion Chicken Teriyaki (6 inch),sub,6.79,29,430,4.27,Subway,https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf,"1936 Liacouras Walk, Philadelphia, PA, USA",09/29/2026
+Subway,Steak Philly (6 inch),sub,6.99,28,510,4.01,Subway,https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf,"1936 Liacouras Walk, Philadelphia, PA, USA",09/29/2026
+Five Guys,Hamburger,burger,11.05,39,844,3.53,Five Guys,https://www.fiveguys.com/wp-content/uploads/2025/07/five-guys-us-nutrition-allergen-guide-english-1-final.pdf?c=youdoyou,"1717 N 12th St, Philadelphia, PA, USA",11/28/2026
+Five Guys,Little Hamburger,burger,8.25,23,542,2.79,Five Guys,https://www.fiveguys.com/wp-content/uploads/2025/07/five-guys-us-nutrition-allergen-guide-english-1-final.pdf?c=youdoyou,"1717 N 12th St, Philadelphia, PA, USA",11/28/2026
+Five Guys,Cheeseburger,burger,12.1,47,984,3.88,Five Guys,https://www.fiveguys.com/wp-content/uploads/2025/07/five-guys-us-nutrition-allergen-guide-english-1-final.pdf?c=youdoyou,"1717 N 12th St, Philadelphia, PA, USA",11/28/2026
+Five Guys,Little Cheeseburger,burger,9.25,27,612,2.92,Five Guys,https://www.fiveguys.com/wp-content/uploads/2025/07/five-guys-us-nutrition-allergen-guide-english-1-final.pdf?c=youdoyou,"1717 N 12th St, Philadelphia, PA, USA",11/28/2026
+Five Guys,Bacon Burger,burger,12.5,44,914,3.52,Five Guys,https://www.fiveguys.com/wp-content/uploads/2025/07/five-guys-us-nutrition-allergen-guide-english-1-final.pdf?c=youdoyou,"1717 N 12th St, Philadelphia, PA, USA",11/28/2026
+Five Guys,Little Bacon Burger,burger,9.75,28,612,2.87,Five Guys,https://www.fiveguys.com/wp-content/uploads/2025/07/five-guys-us-nutrition-allergen-guide-english-1-final.pdf?c=youdoyou,"1717 N 12th St, Philadelphia, PA, USA",11/28/2026
+Five Guys,Bacon Cheeseburger,burger,13.3,52,1054,3.91,Five Guys,https://www.fiveguys.com/wp-content/uploads/2025/07/five-guys-us-nutrition-allergen-guide-english-1-final.pdf?c=youdoyou,"1717 N 12th St, Philadelphia, PA, USA",11/28/2026
+Five Guys,Little Bacon Cheeseburger,burger,10.6,32,682,3.02,Five Guys,https://www.fiveguys.com/wp-content/uploads/2025/07/five-guys-us-nutrition-allergen-guide-english-1-final.pdf?c=youdoyou,"1717 N 12th St, Philadelphia, PA, USA",11/28/2026
+Dunkin',Bacon Egg & Cheese (English muffin),breakfast sandwich,5.04,19,420,3.77,Dunkin',https://www.dunkindonuts.com/nutrition/,"1420 W Cecil B Moore Ave, Philadelphia, PA, USA",11/28/2026
+Dunkin',Egg & Cheese (English muffin),breakfast sandwich,3.84,14,340,3.65,Dunkin',https://www.dunkindonuts.com/nutrition/,"1420 W Cecil B Moore Ave, Philadelphia, PA, USA",11/28/2026
+Dunkin',Grilled Cheese,sandwich,4.39,21,480,4.78,Dunkin',https://www.dunkindonuts.com/nutrition/,"1420 W Cecil B Moore Ave, Philadelphia, PA, USA",11/28/2026
+Dunkin',Sausage Egg & Cheese (English muffin),breakfast sandwich,5.04,21,560,4.17,Dunkin',https://www.dunkindonuts.com/nutrition/,"1420 W Cecil B Moore Ave, Philadelphia, PA, USA",11/28/2026
+Dunkin',Sourdough Breakfast Sandwich,breakfast sandwich,5.59,30,630,5.37,Dunkin',https://www.dunkindonuts.com/nutrition/,"1420 W Cecil B Moore Ave, Philadelphia, PA, USA",11/28/2026
+Dunkin',Turkey Sausage Egg & Cheese (English muffin),breakfast sandwich,5.04,22,460,4.37,Dunkin',https://www.dunkindonuts.com/nutrition/,"1420 W Cecil B Moore Ave, Philadelphia, PA, USA",11/28/2026
+Dunkin',Bacon Egg & Cheese Wake-Up Wrap,breakfast wrap,2.84,10,220,3.52,Dunkin',https://www.dunkindonuts.com/nutrition/,"1420 W Cecil B Moore Ave, Philadelphia, PA, USA",11/28/2026
+Dunkin',Egg & Cheese Wake-Up Wrap,breakfast wrap,2.34,7,180,2.99,Dunkin',https://www.dunkindonuts.com/nutrition/,"1420 W Cecil B Moore Ave, Philadelphia, PA, USA",11/28/2026
+Dunkin',Sausage Egg & Cheese Wake-Up Wrap,breakfast wrap,2.84,10,280,3.52,Dunkin',https://www.dunkindonuts.com/nutrition/,"1420 W Cecil B Moore Ave, Philadelphia, PA, USA",11/28/2026
+Dunkin',Turkey Sausage Egg & Cheese Wake-Up Wrap,breakfast wrap,2.84,11,230,3.87,Dunkin',https://www.dunkindonuts.com/nutrition/,"1420 W Cecil B Moore Ave, Philadelphia, PA, USA",11/28/2026
