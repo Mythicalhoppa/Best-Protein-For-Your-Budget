@@ -1,16 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>How Much Protein Can $10 Buy?</title><link rel="stylesheet" href="css/style.css?v=2"></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Much Protein Can $10 Buy?</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
 <body>
-<nav class="nav" aria-label="Main navigation"><a class="brand" href="#hero">PROTEIN <span>/ $</span></a><details class="menu-toggle"><summary aria-label="Navigation menu"><span></span><span></span><span></span></summary><div class="menu-links"><a href="#hero">Home</a><a href="#why">The story</a><a href="#compare">Compare</a><a href="#dashboard">Explore</a><a href="#team">Our Team</a><a href="about.html">About</a></div></details></nav>
+
+<!-- Menu Bar Section -->
+<nav class="nav">
+  <a class="brand" href="#top">PROTEIN ON A <span>/ BUDGET $</span></a>
+  <div class="nav-links">
+    <a href="#scrolly">Price vs. protein</a>
+    <a href="#compare">Compare</a>
+    <a href="#dashboard">Find your meal</a>
+    <a href="#takeaways">Takeaways</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
 <main>
-<header id="hero" class="chapter cover"><div class="cover-copy"><p class="eyebrow">A data story about fast food & college budgets</p><h1>How much<br>protein can<br><em>$10 buy?</em></h1><p>One budget. Countless menu choices. Let's find out which meals make every dollar count.</p><a class="button" href="#why">Start the story <span>↓</span></a></div><div class="cover-art" aria-hidden="true"><svg viewBox="0 0 500 510" role="presentation"><circle cx="250" cy="255" r="220" fill="#eeb84f"/><circle cx="250" cy="255" r="188" fill="none" stroke="#182f24" stroke-width="2" stroke-dasharray="5 9"/><g transform="rotate(-10 250 255)"><rect x="126" y="97" width="248" height="315" rx="8" fill="#fff9e9" stroke="#182f24" stroke-width="4"/><text x="250" y="137" text-anchor="middle" font-size="16" font-weight="bold" fill="#182f24">THE STUDENT SPECIAL</text><path d="M145 158H355 M145 335H355" stroke="#182f24" stroke-dasharray="7 5" stroke-width="2"/><text x="250" y="255" text-anchor="middle" font-size="106" font-weight="900" fill="#182f24">$10</text><text x="250" y="294" text-anchor="middle" font-size="19" fill="#182f24">MAXIMUM BUDGET</text><text x="250" y="367" text-anchor="middle" font-size="18" font-weight="bold" fill="#182f24">PROTEIN / PRICE = VALUE</text><path d="M157 384v12m8-12v12m5-12v12m9-12v12m8-12v12m4-12v12m12-12v12m6-12v12m8-12v12m10-12v12m4-12v12m9-12v12m7-12v12m10-12v12m5-12v12m7-12v12m12-12v12m6-12v12m8-12v12m10-12v12m9-12v12m4-12v12m12-12v12" stroke="#182f24" stroke-width="3"/></g></svg></div></header>
-<section id="why" class="chapter paper"><div class="chapter-inner"><p class="eyebrow">01 / The challenge</p><h2>You're hungry.<br>You're on a budget.</h2><p class="lead">Between classes and busy schedules, fast food can be a convenient choice. But a meal with more protein isn't necessarily the best value.</p><div class="three"><article><strong>$10</strong><h3>Your budget</h3><p>How much can you spend?</p></article><article><strong>g</strong><h3>Your protein</h3><p>How much protein can you get?</p></article><article><strong>g/$</strong><h3>Your value</h3><p>How much protein does each dollar buy?</p></article></div><div class="chapter-nav"><a href="#hero">← Back</a><a class="button" href="#scrolly">Let's look at the data →</a></div></div></section>
-<section id="scrolly" class="chapter dark"><div class="chapter-inner"><p class="eyebrow">02 / Price vs. protein</p><h2>Does spending more<br>get you more protein?</h2><p class="lead">Compare menu item prices with their protein content. Each point will represent one menu item.</p><div id="scrolly-chart" class="chart-slot"><div class="placeholder"><strong>Price vs. protein</strong><p>Scatter plot space — awaiting final price data and D3 implementation.</p><div class="axes" aria-hidden="true"></div><small>Price ($)</small></div></div><div class="chapter-nav"><a href="#why">← Previous</a><a class="button" href="#compare">Next: Best value →</a></div></div></section>
-<section id="compare" class="chapter paper"><div class="chapter-inner"><p class="eyebrow">03 / The comparison</p><h2>Make every dollar count.</h2><p class="lead">Protein per dollar measures how much protein you receive for each dollar spent.</p><div class="formula">Protein (g) ÷ Price ($) = <strong>Protein per dollar</strong></div><div id="compare-chart" class="chart-slot"><div class="placeholder"><strong>Protein per dollar ranking</strong><p>Interactive D3 ranking chart will appear here.</p></div></div><div class="chapter-nav"><a href="#scrolly">← Previous</a><a class="button" href="#dashboard">Next: Find your meal →</a></div></div></section>
-<section id="dashboard" class="chapter yellow"><div class="chapter-inner"><p class="eyebrow">04 / Your turn</p><h2>What's on your menu?</h2><p class="lead">Explore menu items according to your own budget and preferences.</p><div class="panel"><div class="filters"><label>Restaurant<select disabled><option>All restaurants</option></select></label><label>Maximum budget ($)<input type="number" value="10" disabled></label><label>Sort by<select disabled><option>Protein per dollar</option></select></label></div><div id="dashboard-chart" class="chart-slot"><div class="placeholder"><strong>Meal explorer</strong><p>Filters and results will be enabled when the final data and D3 code are connected.</p></div></div></div><div class="chapter-nav"><a href="#compare">← Previous</a><a class="button" href="#findings">Next: Takeaways →</a></div></div></section>
-<section id="findings" class="chapter dark"><div class="chapter-inner"><p class="eyebrow">05 / The takeaway</p><h2>Eat smarter.<br><em>Spend less.</em></h2><p class="lead">Our findings will be added after we analyze the collected price and nutrition data.</p><div class="three"><article><h3>Best value</h3><p>Pending analysis.</p></article><article><h3>Most protein under $10</h3><p>Pending analysis.</p></article><article><h3>Restaurant comparison</h3><p>Pending analysis.</p></article></div><div class="chapter-nav"><a href="#dashboard">← Previous</a><a class="button" href="#team">Next: Our team →</a></div></div></section>
-<section id="team" class="chapter paper"><div class="chapter-inner"><p class="eyebrow">06 / Meet the creators</p><h2>Our team.</h2><p class="lead">Introduction to Information Visualization</p><div class="team-grid"><article class="team-card"><div class="team-initials" aria-hidden="true">CD</div><h3>Christopher Diu</h3></article><article class="team-card"><div class="team-initials" aria-hidden="true">CC</div><h3>Caleb Chung</h3></article><article class="team-card"><div class="team-initials" aria-hidden="true">ES</div><h3>Edwin Saw</h3></article></div><div class="chapter-nav"><a href="#findings">← Previous</a><a class="button" href="about.html">About the project →</a></div></div></section></main><footer><div class="wrap footer-inner"><div><a class="brand" href="#hero">PROTEIN / $</a><p>Introduction to Information Visualization</p></div><div class="links"><a href="about.html">Authors & sources</a><a href="data/raw/MenuStat.csv">Raw data</a><a href="https://github.com/Mythicalhoppa/Best-Protein-For-Your-Budget">GitHub</a></div></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script><script src="https://unpkg.com/scrollama"></script><script src="js/common.js"></script><script src="js/scrolly.js"></script><script src="js/compare.js"></script><script src="js/dashboard.js"></script>
-<script src="js/menu.js"></script>
-</body></html>
+
+  <!-- Main Page -->
+  <section id="top" class="intro">
+    <div class="wrap">
+      <h1>How much protein can you buy with your budget?</h1>
+      <p class="lead">You want more protein, but you are on a tight budget. We checked prices and protein for fast food near Temple's main campus to find the best deals.</p>
+      <div class="stats">
+        <div class="stat"><strong>91</strong>menu items</div>
+        <div class="stat"><strong>10</strong>fast food chains near campus</div>
+        <div class="stat"><strong>g per $1</strong>Protein ÷ Price = How much protein each dollar buys</div>
+      </div>
+      <a class="button" href="#scrolly">Start ↓</a>
+    </div>
+  </section>
+
+  <!-- Chart 1: Price vs. protein scatter plot -->
+  <section id="scrolly" class="alt">
+    <div class="wrap">
+      <p class="label">Chart 1</p>
+      <h2>Price vs Protein</h2>
+      <p class="lead">Each dot is one menu item. Scroll down and watch the chart change. Hover over a dot to see the details.</p>
+
+      <div class="scrolly-body">
+        <div class="scrolly-graphic">
+          <div id="scrolly-chart" class="chart-box"></div>
+          <ul id="scrolly-legend" class="legend"></ul>
+        </div>
+
+        <div class="steps">
+          <div class="step" data-step="0">
+            <p class="step-num">Step 1 of 3</p>
+            <h3>All 91 items</h3>
+            <p>Price goes across the bottom. Protein goes up the side. Each color is a different chain. In general, items that cost more have more protein.</p>
+          </div>
+          <div class="step" data-step="1">
+            <p class="step-num">Step 2 of 3</p>
+            <h3>Your $10 budget</h3>
+            <p>Let's say your budget is $10. Everything to the right costs too much, so it fades out. Most items still fit.</p>
+          </div>
+          <div class="step" data-step="2">
+            <p class="step-num">Step 3 of 3</p>
+            <h3>The 3 best picks</h3>
+            <p>The circled items give the most protein per dollar for your budget:</p>
+            <ol id="pick-list"></ol>
+            <p>None of them is the most expensive item. Cheap items can be the best deal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chart 2: Comparison Chart -->
+  <section id="compare">
+    <div class="wrap">
+      <p class="label">Chart 2</p>
+      <h2>Comparison Chart</h2>
+      <p class="lead">One row per chain. Each dot is an item you can buy with your budget. Further right means more protein for each dollar. Pick a budget to redraw the chart.</p>
+
+      <div id="budget-buttons" class="buttons">
+        <span>Budget:</span>
+        <button type="button" data-budget="3">$3</button>
+        <button type="button" data-budget="5">$5</button>
+        <button type="button" data-budget="10" class="active">$10</button>
+        <button type="button" data-budget="15">$15</button>
+      </div>
+
+      <div class="compare-layout">
+        <div>
+          <div id="compare-chart" class="chart-box"></div>
+          <div class="key-list">
+            <span><i class="key-small"></i>One item</span>
+            <span><i class="key-big"></i>Chain's best item</span>
+            <span><i class="key-avg"></i>Average of all items that fit</span>
+          </div>
+        </div>
+        <aside id="compare-note" class="note"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chart 3: Filtering Dashboard -->
+  <section id="dashboard" class="alt">
+    <div class="wrap">
+      <p class="label">Chart 3</p>
+      <h2>Find your meal</h2>
+      <p class="lead">Set your own limits. The chart and the Top 10 list update right away. Click an item in the Top 10 to find it on the chart.</p>
+
+      <div class="filters">
+        <label for="f-chain">Restaurant
+          <select id="f-chain">
+            <option value="all">All restaurants</option>
+          </select>
+        </label>
+        <label for="f-budget">Max budget <output id="f-budget-out">$10.00</output>
+          <input id="f-budget" type="range" min="2" max="15" step="0.25" value="10">
+        </label>
+        <label for="f-cal">Max calories <output id="f-cal-out">800 cal</output>
+          <input id="f-cal" type="range" min="150" max="1100" step="10" value="800">
+        </label>
+        <label for="f-sort">Sort by
+          <select id="f-sort">
+            <option value="perDollar">Protein per $1</option>
+            <option value="protein">Most protein</option>
+            <option value="price">Lowest price</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="dash-layout">
+        <div>
+          <p id="dash-count" class="count"></p>
+          <div id="dash-chart" class="chart-box"></div>
+          <p class="small">Colored dots fit your filters. Gray dots do not.</p>
+        </div>
+        <div class="top-list">
+          <h3 id="top-title">Top 10</h3>
+          <ol id="top-list"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Takeaways Section -->
+  <section id="takeaways">
+    <div class="wrap">
+      <h2>Takeaways</h2>
+      <div class="takeaways">
+        <article>
+          <strong>10.2 g per $1</strong>
+          <h3>Best deal overall</h3>
+          <p>The Popeyes Classic Chicken Breast: 52 g of protein for $5.09.</p>
+        </article>
+        <article>
+          <strong>$2.79</strong>
+          <h3>Best deal under $5</h3>
+          <p>McDonald's Double Cheeseburger: 25 g of protein, about 9 g per $1.</p>
+        </article>
+        <article>
+          <strong>Under 4 g per $1</strong>
+          <h3>Pricey is not better</h3>
+          <p>Every Five Guys burger costs $8 or more but gives less protein per dollar than the average item (4.5 g).</p>
+        </article>
+      </div>
+      <p class="lead" style="margin-top: 24px">Next time you order: compare protein per dollar, not just the price. Two cheap items often beat one big one.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CIS 3755 Data Information Visualization Final Project</span>
+    <span>
+      <a href="about.html">About &amp; Sources</a>
+      <a href="data/menu.csv">Data (CSV)</a>
+      <a href="https://github.com/Mythicalhoppa/Best-Protein-For-Your-Budget">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.min.js"></script>
+
+<!-- The code for the charts -->
+<script src="js/common.js"></script>
+<script src="js/scrolly.js"></script>
+<script src="js/compare.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

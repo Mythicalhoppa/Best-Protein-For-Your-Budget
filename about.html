@@ -1,11 +1,118 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>About | Protein / $</title><link rel="stylesheet" href="css/style.css"></head><body>
-<nav class="nav" aria-label="Main navigation"><a class="brand" href="index.html">PROTEIN <span>/ $</span></a><details class="menu-toggle"><summary aria-label="Navigation menu"><span></span><span></span><span></span></summary><div class="menu-links"><a href="index.html#hero">Home</a><a href="index.html#why">The story</a><a href="index.html#compare">Compare</a><a href="index.html#dashboard">Explore</a><a href="index.html#team">Our Team</a><a href="about.html">About</a></div></details></nav>
-<main class="wrap section"><p class="eyebrow">Behind the project</p><h2>About this project</h2><p class="intro">A data story exploring affordable protein options for college students.</p><div class="about-grid">
-<article class="panel"><h3>Video</h3><p>The final screencast will be embedded here.</p></article>
-<article class="panel"><h3>Data and methods</h3><p>Protein per dollar is calculated by dividing protein in grams by the price in dollars. Final price data and methodology will be documented here.</p><a href="data/raw/MenuStat.csv">Download the original MenuStat dataset (CSV)</a></article>
-<article class="panel"><h3>Process book</h3><p>The completed process book will be linked here.</p></article>
-<article class="panel"><h3>Our Team</h3><p>Christopher Diu<br>Caleb Chung<br>Edwin Saw</p></article>
-<article class="panel"><h3>Sources</h3><p>See our <a href="https://github.com/Mythicalhoppa/Best-Protein-For-Your-Budget">GitHub repository</a>. Additional sources will be documented with the final dataset.</p></article>
-</div></main><footer><div class="wrap footer-inner"><a class="brand" href="index.html">PROTEIN<span> / $</span></a><p>Introduction to Information Visualization</p></div></footer><script src="js/menu.js"></script>
-</body></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Protein / $</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+    <a class="brand" href="index.html">PROTEIN <span>/ $</span></a>
+    <div class="nav-links">
+        <a href="index.html#scrolly">Price vs. protein</a>
+        <a href="index.html#compare">Compare</a>
+        <a href="index.html#dashboard">Find your meal</a>
+        <a href="index.html#takeaways">Takeaways</a>
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+<main>
+<section>
+    
+  <div class="wrap">
+    <h1>About this project</h1>
+    <p class="lead">A data story for Students and Gym Goers who want more protein without spending too much money.</p>
+
+    <div class="about-grid">
+        <article class="wide">
+            <h3>Screencast</h3>
+            <!-- Screencast Video:
+                 <iframe src="https://www.youtube.com/embed/YOUR_ID" title="Screencast" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe> -->
+            <div class="video">The screencast video will go here.</div>
+          </article>
+        <article>
+            <h3>Main Question</h3>
+            <p>With a set budget and calorie limit, which fast food item near Temple's main campus gives the most protein for the money?</p>
+            <p><b>Audience:</b> Students and gym goers on a budget. In the Hope Center's 2023 to 2024 survey, 41% of college students faced food insecurity.</p>
+        </article>
+
+      <article>
+        <h3>Data</h3>
+        <ul>
+          <li><b>91 menu items</b> from <b>10 chains</b> near campus.</li>
+          <li><b>Prices:</b> Recorded by hand from each chain's app for one store near campus, updated between September 2026 and November 2026.</li>
+          <li><b>Protein and calories:</b> 10 food chains nutrition pages.</li>
+        </ul>
+        <p><a href="data/menu.csv">Download the data (CSV)</a></p>
+      </article>
+
+      <article>
+        <h3>How we measured value</h3>
+        <ul>
+          <li><b>Protein per $1</b> = protein (g) ÷ price ($).</li>
+          <li>The <b>average line</b> in Chart 2 is the average protein per $1 of all items that fit the budget.</li>
+          <li>We used the basic version of each item, with no add ons.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Limits</h3>
+        <ul>
+          <li>Prices change by store and by week.</li>
+          <li>Prices do not include tax, app deals, or combo meals.</li>
+          <li>We first planned to use NYC MenuStat data, but its nutrition numbers are from 2017 to 2018, so we used each chain's current numbers.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Nutrition sources</h3>
+        <ul>
+          <li><a href="https://www.chick-fil-a.com/nutrition-allergens">Chick-fil-A</a></li>
+          <li><a href="https://www.chipotle.com/nutrition-calculator">Chipotle</a></li>
+          <li><a href="https://www.dunkindonuts.com/nutrition/">Dunkin'</a></li>
+          <li><a href="https://www.fiveguys.com/wp-content/uploads/2025/07/five-guys-us-nutrition-allergen-guide-english-1-final.pdf">Five Guys</a></li>
+          <li><a href="https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html">McDonald's</a></li>
+          <li><a href="https://www.popeyes.com/nutritional-information">Popeyes</a></li>
+          <li><a href="https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf">Subway</a></li>
+          <li><a href="https://www.tacobell.com/nutrition/info">Taco Bell</a></li>
+          <li><a href="https://www.wendys.com/blog/wendys-high-protein-offerings">Wendy's</a></li>
+          <li><a href="https://www.wingstop.com/nutrition">Wingstop</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Other sources</h3>
+        <ul>
+          <li><a href="https://hope.temple.edu/research/hope-center-basic-needs-survey/2023-2024-student-basic-needs-survey-report">Hope Center at Temple University, 2023 to 2024 survey</a></li>
+          <li><a href="https://catalog.data.gov/dataset/dohmh-menustat-historical">NYC DOHMH MenuStat</a></li>
+          <li>Built with <a href="https://d3js.org/">D3.js</a> and <a href="https://github.com/russellsamora/scrollama">Scrollama</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Process book</h3>
+        <!-- TODO: replace # with the link to your process book. -->
+        <p><a href="#">Read our process book</a></p>
+      </article>
+
+      <article>
+        <h3>Team</h3>
+        <p>Christopher Diu, Caleb Chung, Edwin Saw<br>CIS 3755, Temple University, Fall 2026</p>
+        <p><a href="https://github.com/Mythicalhoppa/Best-Protein-For-Your-Budget">GitHub repository</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CIS 3755 Data Information Visualization</span>
+    <span><a href="index.html">Back to the story</a></span>
+  </div>
+</footer>
+</body>
+</html>
