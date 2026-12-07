@@ -36,41 +36,137 @@
     </div>
   </section>
 
-  <!-- Chart 1: Price vs. protein scatter plot -->
-  <section id="scrolly" class="alt">
-    <div class="wrap">
-      <p class="label">Chart 1</p>
-      <h2>Price vs Protein</h2>
-      <p class="lead">Each dot is one menu item. Scroll down and watch the chart change. Hover over a dot to see the details.</p>
 
-      <div class="scrolly-body">
-        <div class="scrolly-graphic">
-          <div id="scrolly-chart" class="chart-box"></div>
-          <ul id="scrolly-legend" class="legend"></ul>
+<!-- Chart 1: Price vs. protein scatter plot -->
+<section id="scrolly" class="alt">
+  <div class="wrap">
+
+    <p class="label">Chart 1</p>
+
+    <h2>Price vs. Protein</h2>
+
+    <p class="lead">
+      Each dot represents one menu item. Scroll down to explore
+      the relationship between price, protein, and value.
+      Select restaurants from the legend to customize the chart.
+    </p>
+
+    <div class="scrolly-body">
+
+      <div class="scrolly-graphic">
+
+        <div id="scrolly-chart" class="chart-box"></div>
+
+        <p id="scrolly-count" class="small" aria-live="polite"></p>
+
+        <ul id="scrolly-legend" class="legend"></ul>
+
+        <div class="buttons">
+
+          <button id="scrolly-reset" type="button">
+            Show all restaurants
+          </button>
+
+          <button
+            id="scrolly-efficiency"
+            type="button"
+            aria-pressed="false">
+            Show efficiency lines
+          </button>
+
         </div>
 
-        <div class="steps">
-          <div class="step" data-step="0">
-            <p class="step-num">Step 1 of 3</p>
-            <h3>All 91 items</h3>
-            <p>Price goes across the bottom. Protein goes up the side. Each color is a different chain. In general, items that cost more have more protein.</p>
-          </div>
-          <div class="step" data-step="1">
-            <p class="step-num">Step 2 of 3</p>
-            <h3>Your $10 budget</h3>
-            <p>Let's say your budget is $10. Everything to the right costs too much, so it fades out. Most items still fit.</p>
-          </div>
-          <div class="step" data-step="2">
-            <p class="step-num">Step 3 of 3</p>
-            <h3>The 3 best picks</h3>
-            <p>The circled items give the most protein per dollar for your budget:</p>
-            <ol id="pick-list"></ol>
-            <p>None of them is the most expensive item. Cheap items can be the best deal.</p>
-          </div>
-        </div>
       </div>
+
+      <div class="steps">
+
+        <div class="step" data-step="0">
+
+          <p class="step-num">Step 1 of 4</p>
+
+          <h3 id="scrolly-item-heading">Explore all menu items</h3>
+
+          <p>
+            Price goes across the bottom and protein goes up
+            the side. Each color represents a different
+            restaurant.
+          </p>
+
+          <p>
+            More expensive items do not always provide
+            better protein value.
+          </p>
+
+        </div>
+
+        <div class="step" data-step="1">
+
+          <p class="step-num">Step 2 of 4</p>
+
+          <h3>Your $10 budget</h3>
+
+          <p>
+            The red line represents your $10 budget.
+            Items to the right of the line exceed your budget
+            and are faded out.
+          </p>
+
+          <p id="scrolly-budget-summary"></p>
+
+        </div>
+
+        <div class="step" data-step="2">
+
+          <p class="step-num">Step 3 of 4</p>
+
+          <h3>The 3 best picks</h3>
+
+          <p>
+            These items provide the most protein per dollar
+            within your budget and selected restaurants.
+          </p>
+
+          <ol id="pick-list"></ol>
+
+          <p>
+            Spending more money does not necessarily mean
+            getting better value.
+          </p>
+
+        </div>
+
+        <div class="step" data-step="3">
+
+          <p class="step-num">Step 4 of 4</p>
+
+          <h3>Understanding protein efficiency</h3>
+
+          <p>
+            The diagonal lines represent 2, 5, and 10 grams
+            of protein per dollar.
+          </p>
+
+          <p>
+            Items above a reference line provide more protein
+            per dollar than the value represented by that line.
+          </p>
+
+          <p>
+            An item containing 50 grams of protein for $5
+            provides 10 grams of protein per dollar.
+          </p>
+
+          <p id="scrolly-efficiency-summary"></p>
+
+        </div>
+
+      </div>
+
     </div>
-  </section>
+
+  </div>
+</section>
+
 
   <!-- Chart 2: Comparison Chart -->
   <section id="compare">
@@ -285,15 +381,18 @@
   </div>
 </footer>
 
+
 <!-- Libraries -->
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.min.js"></script>
 
 <!-- The code for the charts -->
-<script src="js/common.js"></script>
-<script src="js/scrolly.js"></script>
-<script src="js/compare.js"></script>
+<script src="js/common.js?v=3"></script>
+<script src="js/scrolly.js?v=2"></script>
+<script src="js/compare.js?v=2"></script>
 <script src="js/dashboard.js?v=3"></script>
+<script src="js/meal-builder.js?v=1"></script>
 <script src="js/main.js?v=2"></script>
+
 </body>
 </html>
