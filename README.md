@@ -6,7 +6,7 @@ Live site: https://mythicalhoppa.github.io/Best-Protein-For-Your-Budget/
 
 With a set budget and calorie limit, which fast food order near Temple gives the most protein for the money? We recorded prices at stores near campus and nutrition from each chain's website for 91 items at 10 chains.
 
-Team: Caleb Chung, Christopher Diu, Edwin Saw
+Team: Caleb Chung, Christopher Diu, Edwin Siaw
 
 ## What is on the site
 
