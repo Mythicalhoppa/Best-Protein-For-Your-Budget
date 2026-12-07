@@ -1,4 +1,4 @@
-/* Simple, clean style for "How Much Protein Can You Buy With Your Budget?" */
+/* "How Much Protein Can You Buy With Your Budget?" */
 :root {
     --dark: #182f24;
     --cream: #fff9e9;
@@ -24,7 +24,7 @@
   h3 { font-size: 20px; }
   p { margin: 0 0 12px; }
   
-  /* ---------- header ---------- */
+  /* header */
   .nav {
     position: sticky; top: 0; z-index: 20;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
@@ -37,7 +37,7 @@
   .nav-links a { text-decoration: none; font-weight: bold; font-size: 15px; padding: 6px 0; }
   .nav-links a:hover { color: var(--gold); }
   
-  /* ---------- sections ---------- */
+  /* sections */
   section { padding: 64px 5%; }
   .wrap { width: min(1100px, 100%); margin: 0 auto; }
   .alt { background: #f6eed8; }
@@ -56,7 +56,7 @@
     font-weight: bold; border-radius: 6px;
   }
   
-  /* ---------- chart boxes ---------- */
+  /* chart boxes */
   .chart-box {
     position: relative;
     background: var(--card); border: 1px solid var(--line); border-radius: 8px;
@@ -70,7 +70,7 @@
   .dot { stroke: #fff; stroke-width: 1.5; cursor: pointer; }
   .dot:focus { outline: none; stroke: var(--dark); stroke-width: 3; }
   
-  /* chain legend (HTML) */
+  /* the chain Legend */
   .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; }
   .legend li { display: flex; align-items: center; gap: 6px; }
   .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
@@ -85,7 +85,7 @@
   .tooltip b { display: block; font-size: 15px; }
   .tooltip .tip-chain { color: var(--gold); font-weight: bold; display: block; margin-bottom: 4px; }
   
-  /* ---------- 1. scrolly ---------- */
+  /* scrolly */
   .scrolly-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px; margin-top: 24px; }
   .scrolly-graphic { position: sticky; top: 76px; align-self: start; }
   #scrolly-chart { height: min(68vh, 540px); }
@@ -103,7 +103,7 @@
   .pick-ring { fill: none; stroke: var(--dark); stroke-width: 3; }
   .pick-text { font-size: 13px; font-weight: bold; fill: var(--dark); paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
   
-  /* ---------- 2. compare ---------- */
+  /* compare */
   .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; align-items: center; }
   .buttons span { font-weight: bold; margin-right: 4px; }
   .buttons button {
@@ -132,7 +132,7 @@
   .key-small { width: 10px; height: 10px; border-radius: 50%; background: #999; }
   .key-avg { width: 22px; border-top: 2px dotted var(--dark); }
   
-  /* ---------- 3. dashboard ---------- */
+  /* dashboard */
   .filters {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
     background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 20px 0 16px;
@@ -163,7 +163,7 @@
   .top-list small { display: block; color: var(--muted); font-size: 13px; }
   .top-list .val { font-weight: bold; white-space: nowrap; font-size: 14px; }
   
-  /* ---------- takeaways + footer ---------- */
+  /* takeaways and footer */
   .takeaways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
   .takeaways article { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
   .takeaways strong { display: block; font-size: 30px; }
@@ -179,7 +179,7 @@
   .video { aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; background: #f6eed8; border: 1px dashed #a9b3a3; border-radius: 6px; color: var(--muted); padding: 12px; }
   .wide { grid-column: 1 / -1; }
   
-  /* ---------- small screens ---------- */
+  /* small screens */
   @media (max-width: 860px) {
     .scrolly-body { grid-template-columns: 1fr; }
     .scrolly-graphic { top: 60px; z-index: 2; background: var(--cream); padding-bottom: 6px; }
