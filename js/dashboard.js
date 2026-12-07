@@ -1,4 +1,4 @@
-// Chart 3: Filtering Dashboard
+// chart 3: filtering dashboard
 function setupDashboard(data) {
   const box = document.getElementById("dash-chart");
   const chain = document.getElementById("f-chain");
@@ -8,7 +8,7 @@ function setupDashboard(data) {
   const list = d3.select("#top-list");
   let selected = null;
 
-  // Fill the restaurant dropdown from the dataset.
+  // fill the restaurant dropdown from the dataset
   PD.chains.forEach(function (name) {
     const option = document.createElement("option");
     option.value = name;
@@ -28,7 +28,7 @@ function setupDashboard(data) {
     .attr("text-anchor", "middle").text("Protein (g)");
   const dots = svg.append("g");
 
-  // Use the same chain colors as the other charts.
+  // use the same chain colors as the other charts
   const legend = document.createElement("ul");
   legend.className = "legend";
   box.insertAdjacentElement("afterend", legend);
@@ -65,7 +65,7 @@ function setupDashboard(data) {
     document.getElementById("dash-count").textContent =
       matching.length + " of " + data.length + " items match your filters";
 
-    // Draw a scatter plot using fixed domains so filters do not move the axes.
+    // draw a scatter plot using a fixed domains so filters do not move other side
     const w = Math.max(200, PD.width(box));
     const h = 380;
     const m = { top: 18, right: 20, bottom: 48, left: 50 };
