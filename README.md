@@ -39,3 +39,11 @@ python -m http.server 8000
 ```
 
 Then go to http://localhost:8000
+
+## Running with Visual Studio Code
+
+1. Download or you can clone the GitHub repository.
+2. Open the project folder in Visual Studio Code. (Make sure to click Trust)
+3. If you do not have Live Server Extension, then install it.
+4. Right click the index.html file and select 'Open with Live Server'.
+5. The website should open and you can test around it.
