@@ -36,41 +36,137 @@
     </div>
   </section>
 
-  <!-- Chart 1: Price vs. protein scatter plot -->
-  <section id="scrolly" class="alt">
-    <div class="wrap">
-      <p class="label">Chart 1</p>
-      <h2>Price vs Protein</h2>
-      <p class="lead">Each dot is one menu item. Scroll down and watch the chart change. Hover over a dot to see the details.</p>
 
-      <div class="scrolly-body">
-        <div class="scrolly-graphic">
-          <div id="scrolly-chart" class="chart-box"></div>
-          <ul id="scrolly-legend" class="legend"></ul>
+<!-- Chart 1: Price vs. protein scatter plot -->
+<section id="scrolly" class="alt">
+  <div class="wrap">
+
+    <p class="label">Chart 1</p>
+
+    <h2>Price vs. Protein</h2>
+
+    <p class="lead">
+      Each dot represents one menu item. Scroll down to explore
+      the relationship between price, protein, and value.
+      Select restaurants from the legend to customize the chart.
+    </p>
+
+    <div class="scrolly-body">
+
+      <div class="scrolly-graphic">
+
+        <div id="scrolly-chart" class="chart-box"></div>
+
+        <p id="scrolly-count" class="small" aria-live="polite"></p>
+
+        <ul id="scrolly-legend" class="legend"></ul>
+
+        <div class="buttons">
+
+          <button id="scrolly-reset" type="button">
+            Show all restaurants
+          </button>
+
+          <button
+            id="scrolly-efficiency"
+            type="button"
+            aria-pressed="false">
+            Show efficiency lines
+          </button>
+
         </div>
 
-        <div class="steps">
-          <div class="step" data-step="0">
-            <p class="step-num">Step 1 of 3</p>
-            <h3>All 91 items</h3>
-            <p>Price goes across the bottom. Protein goes up the side. Each color is a different chain. In general, items that cost more have more protein.</p>
-          </div>
-          <div class="step" data-step="1">
-            <p class="step-num">Step 2 of 3</p>
-            <h3>Your $10 budget</h3>
-            <p>Let's say your budget is $10. Everything to the right costs too much, so it fades out. Most items still fit.</p>
-          </div>
-          <div class="step" data-step="2">
-            <p class="step-num">Step 3 of 3</p>
-            <h3>The 3 best picks</h3>
-            <p>The circled items give the most protein per dollar for your budget:</p>
-            <ol id="pick-list"></ol>
-            <p>None of them is the most expensive item. Cheap items can be the best deal.</p>
-          </div>
-        </div>
       </div>
+
+      <div class="steps">
+
+        <div class="step" data-step="0">
+
+          <p class="step-num">Step 1 of 4</p>
+
+          <h3 id="scrolly-item-heading">Explore all menu items</h3>
+
+          <p>
+            Price goes across the bottom and protein goes up
+            the side. Each color represents a different
+            restaurant.
+          </p>
+
+          <p>
+            More expensive items do not always provide
+            better protein value.
+          </p>
+
+        </div>
+
+        <div class="step" data-step="1">
+
+          <p class="step-num">Step 2 of 4</p>
+
+          <h3>Your $10 budget</h3>
+
+          <p>
+            The red line represents your $10 budget.
+            Items to the right of the line exceed your budget
+            and are faded out.
+          </p>
+
+          <p id="scrolly-budget-summary"></p>
+
+        </div>
+
+        <div class="step" data-step="2">
+
+          <p class="step-num">Step 3 of 4</p>
+
+          <h3>The 3 best picks</h3>
+
+          <p>
+            These items provide the most protein per dollar
+            within your budget and selected restaurants.
+          </p>
+
+          <ol id="pick-list"></ol>
+
+          <p>
+            Spending more money does not necessarily mean
+            getting better value.
+          </p>
+
+        </div>
+
+        <div class="step" data-step="3">
+
+          <p class="step-num">Step 4 of 4</p>
+
+          <h3>Understanding protein efficiency</h3>
+
+          <p>
+            The diagonal lines represent 2, 5, and 10 grams
+            of protein per dollar.
+          </p>
+
+          <p>
+            Items above a reference line provide more protein
+            per dollar than the value represented by that line.
+          </p>
+
+          <p>
+            An item containing 50 grams of protein for $5
+            provides 10 grams of protein per dollar.
+          </p>
+
+          <p id="scrolly-efficiency-summary"></p>
+
+        </div>
+
+      </div>
+
     </div>
-  </section>
+
+  </div>
+</section>
+
 
   <!-- Chart 2: Comparison Chart -->
   <section id="compare">
@@ -101,47 +197,151 @@
     </div>
   </section>
 
-  <!-- Chart 3: Filtering Dashboard -->
-  <section id="dashboard" class="alt">
-    <div class="wrap">
-      <p class="label">Chart 3</p>
-      <h2>Find your meal</h2>
-      <p class="lead">Set your own limits. The chart and the Top 10 list update right away. Click an item in the Top 10 to find it on the chart.</p>
 
-      <div class="filters">
-        <label for="f-chain">Restaurant
-          <select id="f-chain">
-            <option value="all">All restaurants</option>
-          </select>
-        </label>
-        <label for="f-budget">Max budget <output id="f-budget-out">$10.00</output>
-          <input id="f-budget" type="range" min="2" max="15" step="0.25" value="10">
-        </label>
-        <label for="f-cal">Max calories <output id="f-cal-out">800 cal</output>
-          <input id="f-cal" type="range" min="150" max="1100" step="10" value="800">
-        </label>
-        <label for="f-sort">Sort by
-          <select id="f-sort">
-            <option value="perDollar">Protein per $1</option>
-            <option value="protein">Most protein</option>
-            <option value="price">Lowest price</option>
-          </select>
-        </label>
-      </div>
+<!-- Chart 3: Filtering Dashboard -->
+<section id="dashboard" class="alt">
+  <div class="wrap">
+    <p class="label">Chart 3</p>
 
-      <div class="dash-layout">
-        <div>
-          <p id="dash-count" class="count"></p>
-          <div id="dash-chart" class="chart-box"></div>
-          <p class="small">Colored dots fit your filters. Gray dots do not.</p>
-        </div>
-        <div class="top-list">
-          <h3 id="top-title">Top 10</h3>
-          <ol id="top-list"></ol>
-        </div>
-      </div>
+    <h2>Find your meal</h2>
+
+    <p class="lead">
+      Customize your budget, calorie limit, and protein goals.
+      Explore matching menu items and compare their nutritional value.
+      Select an item in the Top 10 list to highlight it on the chart.
+    </p>
+
+    <div class="filters">
+
+      <label for="f-chain">
+        Restaurant
+        <select id="f-chain">
+          <option value="all">All restaurants</option>
+        </select>
+      </label>
+
+      <label for="f-category">
+        Menu category
+        <select id="f-category">
+          <option value="all">All categories</option>
+        </select>
+      </label>
+
+      <label for="f-budget">
+        Max budget
+        <output id="f-budget-out">$10.00</output>
+        <input
+          id="f-budget"
+          type="range"
+          min="1"
+          max="15"
+          step="0.01"
+          value="10">
+      </label>
+
+      <label for="f-cal">
+        Max calories
+        <output id="f-cal-out">800 cal</output>
+        <input
+          id="f-cal"
+          type="range"
+          min="100"
+          max="1500"
+          step="10"
+          value="800">
+      </label>
+
+      <label for="f-protein">
+        Minimum protein
+        <output id="f-protein-out">0 g</output>
+        <input
+          id="f-protein"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="0">
+      </label>
+
+      <label for="f-sort">
+        Sort by
+        <select id="f-sort">
+          <option value="perDollar">
+            Protein per $1
+          </option>
+          <option value="protein">
+            Most protein
+          </option>
+          <option value="price">
+            Lowest price
+          </option>
+          <option value="calories">
+            Lowest calories
+          </option>
+          <option value="per100Calories">
+            Protein per 100 calories
+          </option>
+        </select>
+      </label>
+
     </div>
-  </section>
+
+    <div class="buttons">
+      <button id="f-reset" type="button">
+        Reset filters
+      </button>
+    </div>
+
+    <div class="stats" id="dash-summary" aria-live="polite">
+
+      <div class="stat">
+        <strong id="dash-total">0</strong>
+        Matching items
+      </div>
+
+      <div class="stat">
+        <strong id="dash-best-value">—</strong>
+        Best protein per dollar
+        <small id="dash-best-name"></small>
+      </div>
+
+      <div class="stat">
+        <strong id="dash-high-protein">—</strong>
+        Highest protein
+        <small id="dash-high-name"></small>
+      </div>
+
+      <div class="stat">
+        <strong id="dash-low-price">—</strong>
+        Cheapest item
+        <small id="dash-low-name"></small>
+      </div>
+
+    </div>
+
+    <div class="dash-layout">
+
+      <div>
+        <p id="dash-count" class="count" aria-live="polite"></p>
+
+        <div id="dash-chart" class="chart-box"></div>
+
+        <p class="small">
+          Colored dots match your filters.
+          Faded dots do not match.
+          Select a dot to highlight its menu item.
+        </p>
+      </div>
+
+      <div class="top-list">
+        <h3 id="top-title">Top 10</h3>
+        <ol id="top-list"></ol>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
   <!-- Takeaways Section -->
   <section id="takeaways">
@@ -181,15 +381,18 @@
   </div>
 </footer>
 
+
 <!-- Libraries -->
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.min.js"></script>
 
 <!-- The code for the charts -->
-<script src="js/common.js"></script>
-<script src="js/scrolly.js"></script>
-<script src="js/compare.js"></script>
-<script src="js/dashboard.js"></script>
-<script src="js/main.js"></script>
+<script src="js/common.js?v=3"></script>
+<script src="js/scrolly.js?v=2"></script>
+<script src="js/compare.js?v=2"></script>
+<script src="js/dashboard.js?v=3"></script>
+<script src="js/meal-builder.js?v=1"></script>
+<script src="js/main.js?v=2"></script>
+
 </body>
 </html>

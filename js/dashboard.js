@@ -1,161 +1,461 @@
-// Chart 3: Filtering Dashboard
-// A scatter plot with restaurant, max budget, max calories, and sort filters.
-// And shows the top 10 list which shows items sorted by protein per dollar.
-// Clicking a Top 10 item highlights its dot on the chart. Click it again to clear.
 
-PD.ready.then((data) => {
-    const box = document.getElementById("dash-chart");
-    const chainSelect = document.getElementById("f-chain");
-    const budgetSlider = document.getElementById("f-budget");
-    const calSlider = document.getElementById("f-cal");
-    const sortSelect = document.getElementById("f-sort");
-    const list = document.getElementById("top-list");
-  
-    let selectedItem = null; // the item clicked in the Top 10 list
-  
-    // Add each chain to the restaurant dropdown (after "All restaurants").
-    PD.chains.forEach((chain) => {
-      const option = document.createElement("option");
-      option.value = chain;
-      option.textContent = chain;
-      chainSelect.appendChild(option);
-    });
-  
-    // Draw the whole dashboard: read the filters, then draw the chart and the list.
-    function draw() {
-      // 1. Read the filters
-      const chain = chainSelect.value;
-      const budget = +budgetSlider.value;
-      const maxCal = +calSlider.value;
-      const sortBy = sortSelect.value;
-  
-      document.getElementById("f-budget-out").textContent = PD.money(budget);
-      document.getElementById("f-cal-out").textContent = maxCal + " cal";
-  
-      // 2. Does an item pass every filter?
-      const fits = (d) =>
-        (chain === "all" || d.chain === chain) && d.price <= budget && d.calories <= maxCal;
-  
-      const matches = data.filter(fits);
-  
-      // If the clicked item does not fit anymore, clear it
-      if (selectedItem && !fits(selectedItem)) selectedItem = null;
-  
-      // 3. Sort what fits and keep the top 10
-      if (sortBy === "perDollar") matches.sort((a, b) => b.perDollar - a.perDollar);
-      if (sortBy === "protein") matches.sort((a, b) => b.protein - a.protein);
-      if (sortBy === "price") matches.sort((a, b) => a.price - b.price);
-      const top10 = matches.slice(0, 10);
-  
-      document.getElementById("dash-count").textContent = matches.length + " items fit your filters";
-  
-      drawChart(fits, budget);
-      drawList(top10, sortBy);
-    }
-  
-    // ---------- Scatter plot ----------
-    function drawChart(fits, budget) {
-      const w = PD.width(box);
-      const h = w < 500 ? 320 : 440;
-      const m = { top: 16, right: 20, bottom: 46, left: 50 };
-  
-      // Start fresh every time
-      d3.select(box).selectAll("svg").remove();
-      const svg = d3.select(box).append("svg").attr("width", w).attr("height", h);
-  
-      const x = d3.scaleLinear().domain([0, 15]).range([m.left, w - m.right]);
-      const y = d3.scaleLinear().domain([0, 110]).range([h - m.bottom, m.top]);
-  
-      // Grid lines
-      svg.append("g").attr("class", "grid")
-        .selectAll("line").data(y.ticks(6)).join("line")
-        .attr("x1", m.left).attr("x2", w - m.right)
-        .attr("y1", (v) => y(v)).attr("y2", (v) => y(v));
-  
-      // Axes
-      svg.append("g").attr("class", "axis")
-        .attr("transform", `translate(0,${h - m.bottom})`)
-        .call(d3.axisBottom(x).ticks(w < 500 ? 5 : 8).tickFormat((v) => "$" + v));
-      svg.append("g").attr("class", "axis")
-        .attr("transform", `translate(${m.left},0)`)
-        .call(d3.axisLeft(y).ticks(6));
-  
-      // Axis titles
-      svg.append("text").attr("class", "axis-title").attr("text-anchor", "middle")
-        .attr("x", (m.left + w - m.right) / 2).attr("y", h - 8).text("Price ($)");
-      svg.append("text").attr("class", "axis-title").attr("text-anchor", "middle")
-        .attr("transform", `translate(14,${(m.top + h - m.bottom) / 2}) rotate(-90)`).text("Protein (g)");
-  
-      // Dashed red line at the max budget
-      svg.append("line").attr("class", "limit-line").attr("stroke-dasharray", "6 4")
-        .attr("x1", x(budget)).attr("x2", x(budget))
-        .attr("y1", m.top).attr("y2", h - m.bottom);
-      svg.append("text").attr("class", "limit-text").attr("text-anchor", "end")
-        .attr("x", x(budget) - 6).attr("y", m.top + 14).text("Max " + PD.money(budget));
-  
-      // Draw gray dots first, colored dots next, and the clicked dot last so it sits on top
-      const order = data.filter((d) => !fits(d)).concat(data.filter((d) => fits(d)));
-      if (selectedItem) {
-        order.splice(order.indexOf(selectedItem), 1);
-        order.push(selectedItem);
-      }
-  
-      svg.append("g").selectAll("circle").data(order).join("circle")
-        .attr("class", (d) => {
-          if (d === selectedItem) return "dot chosen";
-          if (!fits(d)) return "dot faded";
-          if (selectedItem) return "dot dim"; // another item is clicked, so fade this one
-          return "dot";
-        })
-        .attr("cx", (d) => x(d.price))
-        .attr("cy", (d) => y(d.protein))
-        .attr("r", (d) => (d === selectedItem ? 11 : fits(d) ? 6 : 4))
-        .attr("fill", (d) => PD.color(d.chain))
-        .call(PD.addTips);
-    }
-  
-    // ---------- Top 10 list ----------
-    function drawList(top10, sortBy) {
-      const titles = { perDollar: "protein per $1", protein: "most protein", price: "lowest price" };
-      document.getElementById("top-title").textContent = "Top 10 by " + titles[sortBy];
-  
-      if (top10.length === 0) {
-        list.innerHTML = '<li class="empty">Nothing fits. Try a bigger budget or more calories.</li>';
-        return;
-      }
-  
-      list.innerHTML = "";
-      top10.forEach((d) => {
-        // The number on the right matches what we sorted by
-        let value = PD.one(d.perDollar) + " g/$";
-        if (sortBy === "protein") value = d.protein + " g";
-        if (sortBy === "price") value = PD.money(d.price);
-  
-        const li = document.createElement("li");
-        li.tabIndex = 0;
-        if (d === selectedItem) li.className = "chosen";
-        li.innerHTML = `
-          <span class="swatch" style="background:${PD.color(d.chain)}"></span>
-          <span><b>${PD.esc(PD.short(d.item))}</b>
-            <small>${PD.esc(d.chain)} · ${PD.money(d.price)} · ${d.protein} g · ${d.calories} cal</small></span>
-          <span class="val">${value}</span>`;
-  
-        // Click once to highlight the dot, click again to clear it
-        li.addEventListener("click", () => {
-          selectedItem = selectedItem === d ? null : d;
-          draw();
-        });
-        li.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") li.click();
-        });
-  
-        list.appendChild(li);
-      });
-    }
-  
-    // Every filter redraws the dashboard
-    [chainSelect, budgetSlider, calSlider, sortSelect].forEach((el) => el.addEventListener("input", draw));
-  
-    draw();
-    PD.onResize(box, draw);
+function setupDashboard(data) {
+  const box = document.getElementById("dash-chart");
+  const chain = document.getElementById("f-chain");
+  const category = document.getElementById("f-category");
+  const budget = document.getElementById("f-budget");
+  const calories = document.getElementById("f-cal");
+  const protein = document.getElementById("f-protein");
+  const sort = document.getElementById("f-sort");
+  const reset = document.getElementById("f-reset");
+  const list = d3.select("#top-list");
+
+  let selected = null;
+  let matchingIds = new Set();
+
+  PD.chains.forEach(name => {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    chain.appendChild(option);
   });
+
+  PD.categories.forEach(name => {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = PD.capitalize(name);
+    category.appendChild(option);
+  });
+
+  budget.min = Math.floor(PD.ranges.price[0]);
+  budget.max = Math.max(15, Math.ceil(PD.ranges.price[1]));
+  budget.step = 0.01;
+  budget.value = 10;
+
+  calories.min = Math.floor(PD.ranges.calories[0] / 10) * 10;
+  calories.max = Math.max(
+    800,
+    Math.ceil(PD.ranges.calories[1] / 10) * 10
+  );
+  calories.step = 10;
+  calories.value = 800;
+
+  protein.min = 0;
+  protein.max = Math.ceil(PD.ranges.protein[1]);
+  protein.step = 1;
+  protein.value = 0;
+
+  const svg = d3.select(box)
+    .append("svg")
+    .attr("role", "group")
+    .attr(
+      "aria-label",
+      "Interactive scatter plot of menu item price and protein"
+    );
+
+  const grid = svg.append("g")
+    .attr("class", "grid");
+
+  const xAxis = svg.append("g")
+    .attr("class", "axis");
+
+  const yAxis = svg.append("g")
+    .attr("class", "axis");
+
+  const xLabel = svg.append("text")
+    .attr("class", "axis-title")
+    .attr("text-anchor", "middle")
+    .text("Price ($)");
+
+  const yLabel = svg.append("text")
+    .attr("class", "axis-title")
+    .attr("text-anchor", "middle")
+    .text("Protein (g)");
+
+  const budgetLine = svg.append("line")
+    .attr("stroke", "#c94c4c")
+    .attr("stroke-width", 1.5)
+    .attr("stroke-dasharray", "5 5")
+    .attr("pointer-events", "none");
+
+  const budgetLabel = svg.append("text")
+    .attr("fill", "#c94c4c")
+    .attr("font-size", 11)
+    .attr("text-anchor", "end")
+    .attr("pointer-events", "none");
+
+  const dots = svg.append("g");
+
+  const legend = document.createElement("ul");
+  legend.className = "legend";
+
+  box.insertAdjacentElement("afterend", legend);
+
+  PD.legend(legend);
+
+  const x = d3.scaleLinear()
+    .domain([0, d3.max(data, d => d.price)])
+    .nice();
+
+  const y = d3.scaleLinear()
+    .domain([0, d3.max(data, d => d.protein)])
+    .nice();
+
+  const sortLabels = {
+    perDollar: "Best protein per dollar",
+    protein: "Highest protein",
+    price: "Lowest price",
+    calories: "Lowest calories",
+    per100Calories: "Best protein per 100 calories"
+  };
+
+  function setText(id, value) {
+    document.getElementById(id).textContent = value;
+  }
+
+  function itemName(d) {
+    return d ? `${d.chain} · ${PD.short(d.item)}` : "";
+  }
+
+  function getFilters() {
+    return {
+      chain: chain.value,
+      category: category.value,
+      maxBudget: +budget.value,
+      maxCalories: +calories.value,
+      minProtein: +protein.value
+    };
+  }
+
+  function fits(d) {
+    return matchingIds.has(d.id);
+  }
+
+  function updateSummary(matching) {
+    const summary = PD.summarize(matching);
+
+    setText("dash-total", summary.count);
+
+    setText(
+      "dash-best-value",
+      summary.bestValue
+        ? `${PD.two(summary.bestValue.perDollar)} g/$`
+        : "—"
+    );
+
+    setText(
+      "dash-best-name",
+      itemName(summary.bestValue)
+    );
+
+    setText(
+      "dash-high-protein",
+      summary.highestProtein
+        ? `${summary.highestProtein.protein} g`
+        : "—"
+    );
+
+    setText(
+      "dash-high-name",
+      itemName(summary.highestProtein)
+    );
+
+    setText(
+      "dash-low-price",
+      summary.cheapestItem
+        ? PD.money(summary.cheapestItem.price)
+        : "—"
+    );
+
+    setText(
+      "dash-low-name",
+      itemName(summary.cheapestItem)
+    );
+  }
+
+  function highlight() {
+    const circles = dots.selectAll("circle");
+
+    circles
+      .classed("chosen", d => d.id === selected)
+      .classed(
+        "dim",
+        d => selected !== null &&
+          fits(d) &&
+          d.id !== selected
+      )
+      .attr("r", d => d.id === selected ? 10 : 6)
+      .attr("aria-pressed", d =>
+        String(d.id === selected)
+      );
+
+    circles.filter(d => d.id === selected).raise();
+
+    list.selectAll("li")
+      .classed(
+        "chosen",
+        d => d && d.id === selected
+      );
+
+    list.selectAll("li[role='button']")
+      .attr("aria-pressed", d =>
+        String(d.id === selected)
+      );
+  }
+
+  function choose(d) {
+    if (!fits(d)) return;
+
+    selected = selected === d.id
+      ? null
+      : d.id;
+
+    highlight();
+  }
+
+  function selectWithKeyboard(event, d) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      choose(d);
+    }
+  }
+
+  function formatValue(d, mode) {
+    switch (mode) {
+      case "price":
+        return PD.money(d.price);
+
+      case "protein":
+        return `${d.protein} g`;
+
+      case "calories":
+        return `${d.calories} cal`;
+
+      case "per100Calories":
+        return `${PD.one(d.per100Calories)} g/100 cal`;
+
+      default:
+        return `${PD.two(d.perDollar)} g/$`;
+    }
+  }
+
+  function updateTopList(matching) {
+    const mode = sort.value;
+
+    const sorted = PD.sortItems(matching, mode);
+    const top = sorted.slice(0, 10);
+
+    setText(
+      "top-title",
+      `Top ${Math.min(10, matching.length)} — ${sortLabels[mode]}`
+    );
+
+    list.selectAll("li").remove();
+
+    if (top.length === 0) {
+      list.append("li")
+        .attr("class", "empty")
+        .text(
+          "No items match your filters. Try increasing your budget or calorie limit, or lowering your protein requirement."
+        );
+
+      return;
+    }
+
+    const rows = list.selectAll("li")
+      .data(top, d => d.id)
+      .join("li")
+      .attr("tabindex", 0)
+      .attr("role", "button")
+      .attr("aria-pressed", "false")
+      .on("click", (event, d) => choose(d))
+      .on("keydown", selectWithKeyboard);
+
+    rows.append("span")
+      .attr("class", "swatch")
+      .style("background", d => PD.color(d.chain));
+
+    const names = rows.append("div");
+
+    names.append("strong")
+      .text(d => PD.short(d.item));
+
+    names.append("small")
+      .text(d =>
+        `${d.chain} · ${PD.money(d.price)} · ${d.protein} g · ${d.calories} cal`
+      );
+
+    names.append("small")
+      .text(d =>
+        `${PD.capitalize(d.category)} · ${PD.two(d.perDollar)} g/$`
+      );
+
+    rows.append("span")
+      .attr("class", "val")
+      .text(d => formatValue(d, mode));
+  }
+
+  function draw() {
+    PD.hideTip();
+
+    setText(
+      "f-budget-out",
+      PD.money(+budget.value)
+    );
+
+    setText(
+      "f-cal-out",
+      `${calories.value} cal`
+    );
+
+    setText(
+      "f-protein-out",
+      `${protein.value} g`
+    );
+
+    const matching = PD.filterItems(
+      data,
+      getFilters()
+    );
+
+    matchingIds = new Set(
+      matching.map(d => d.id)
+    );
+
+    if (!matchingIds.has(selected)) {
+      selected = null;
+    }
+
+    const percentage = data.length
+      ? matching.length / data.length * 100
+      : 0;
+
+    setText(
+      "dash-count",
+      `${matching.length} of ${data.length} items match your filters (${PD.one(percentage)}%)`
+    );
+
+    updateSummary(matching);
+
+    const w = Math.max(200, PD.width(box));
+    const h = 380;
+
+    const m = {
+      top: 25,
+      right: 20,
+      bottom: 48,
+      left: 50
+    };
+
+    svg
+      .attr("width", w)
+      .attr("height", h)
+      .attr("viewBox", `0 0 ${w} ${h}`);
+
+    x.range([m.left, w - m.right]);
+    y.range([h - m.bottom, m.top]);
+
+    xAxis
+      .attr(
+        "transform",
+        `translate(0,${h - m.bottom})`
+      )
+      .call(
+        d3.axisBottom(x)
+          .ticks(w < 450 ? 4 : 7)
+          .tickFormat(v => "$" + v)
+      );
+
+    yAxis
+      .attr("transform", `translate(${m.left},0)`)
+      .call(d3.axisLeft(y).ticks(6));
+
+    grid.selectAll("line")
+      .data(y.ticks(6))
+      .join("line")
+      .attr("x1", m.left)
+      .attr("x2", w - m.right)
+      .attr("y1", y)
+      .attr("y2", y);
+
+    xLabel
+      .attr("x", (m.left + w - m.right) / 2)
+      .attr("y", h - 8);
+
+    yLabel.attr(
+      "transform",
+      `translate(14,${(m.top + h - m.bottom) / 2}) rotate(-90)`
+    );
+
+    const showBudget = +budget.value <= x.domain()[1];
+    const budgetX = x(+budget.value);
+
+    budgetLine
+      .attr("x1", budgetX)
+      .attr("x2", budgetX)
+      .attr("y1", m.top)
+      .attr("y2", h - m.bottom)
+      .style("display", showBudget ? null : "none");
+
+    budgetLabel
+      .attr(
+        "x",
+        budgetX < m.left + 70
+          ? budgetX + 5
+          : budgetX - 5
+      )
+      .attr(
+        "text-anchor",
+        budgetX < m.left + 70
+          ? "start"
+          : "end"
+      )
+      .attr("y", m.top - 8)
+      .text(`${PD.money(+budget.value)} limit`)
+      .style("display", showBudget ? null : "none");
+
+    const circles = dots.selectAll("circle")
+      .data(data, d => d.id)
+      .join("circle")
+      .attr("class", "dot")
+      .attr("cx", d => x(d.price))
+      .attr("cy", d => y(d.protein))
+      .attr("fill", d => PD.color(d.chain))
+      .classed("faded", d => !fits(d))
+      .call(PD.addTips)
+      .attr("tabindex", d => fits(d) ? 0 : -1)
+      .attr("role", "button")
+      .attr("aria-disabled", d => String(!fits(d)))
+      .on("click", (event, d) => choose(d))
+      .on("keydown", selectWithKeyboard);
+
+    circles.filter(fits).raise();
+
+    updateTopList(matching);
+    highlight();
+  }
+
+  function resetFilters() {
+    chain.value = "all";
+    category.value = "all";
+    budget.value = 10;
+    calories.value = 800;
+    protein.value = 0;
+    sort.value = "perDollar";
+    selected = null;
+
+    draw();
+  }
+
+  chain.addEventListener("change", draw);
+  category.addEventListener("change", draw);
+  budget.addEventListener("input", draw);
+  calories.addEventListener("input", draw);
+  protein.addEventListener("input", draw);
+  sort.addEventListener("change", draw);
+  reset.addEventListener("click", resetFilters);
+
+  draw();
+
+  PD.onResize(box, draw);
+}
